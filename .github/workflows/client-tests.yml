@@ -39,6 +39,9 @@ jobs:
 
       - name: Install dependencies
         run: yarn install --immutable
+        
+      - name: Generate SvelteKit types
+        run: yarn svelte-kit sync
 
       - name: Run tests
         run: yarn test
