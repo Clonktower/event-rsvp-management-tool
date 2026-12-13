@@ -18,7 +18,7 @@ export default defineConfig({
     alias: {
       $lib: '/src/lib',
       '$app/environment': '/src/__mocks__/app-environment.ts',
-      '$app/stores': '/src/__mocks__/app-stores.ts',
+      '$app/state': '/src/__mocks__/app-stores.ts',
       '$app/navigation': '/src/__mocks__/app-navigation.ts',
     },
   },

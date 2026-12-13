@@ -1,11 +1,11 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { page } from "$app/stores";
+  import { page } from "$app/state";
   import { goto } from "$app/navigation";
   import { adminFetch } from "../../../../utils/adminFetch";
   import { API_HOST } from "../../../../utils/apiHost";
 
-  const eventId = $page.params.id;
+  const eventId = page.params.id;
 
   let name = "";
   let date = "";
