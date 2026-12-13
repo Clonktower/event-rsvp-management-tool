@@ -53,7 +53,7 @@
   let submitUnconfirmed = false;
   let showDeleteToast = false;
   let deleteError = '';
-  let { hasResponded, status } = hasUserResponded(event.id, attendees)
+  let { hasResponded, status } = hasUserResponded(event?.id, attendees)
   let isFormVisible = !hasResponded
   let user: User | undefined;
   let users: User[] | undefined;

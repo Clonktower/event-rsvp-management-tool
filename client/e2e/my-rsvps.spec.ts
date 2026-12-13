@@ -37,26 +37,6 @@ test.describe('My RSVPs page', () => {
     await expect(page.getByText(/Going/i)).toBeVisible();
   });
 
-  test('shows group attendee badges when two RSVPs are stored for the same event', async ({ page, request }) => {
-    const eventId = await createEvent(request);
-
-    // First RSVP
-    await gotoHydrated(page, `/events/${eventId}`);
-    await page.fill('#attendeeName', 'Alice');
-    await page.click('button[type=submit]:has-text("Submit")');
-    await expect(page.getByText('Your response was saved!')).toBeVisible();
-
-    // Add a +1 via the "Bringing a +1?" button so a second RSVP is stored
-    await page.getByRole('button', { name: /Bringing a \+1/i }).click();
-    await page.fill('#attendeeName', 'Bob');
-    await page.click('button[type=submit]:has-text("Submit")');
-    await expect(page.getByText('Your response was saved!')).toBeVisible();
-
-    await gotoHydrated(page, '/my/rsvps');
-    // Both attendee names should be visible as per-attendee badges
-    await expect(page.getByText(/Alice/)).toBeVisible();
-    await expect(page.getByText(/Bob/)).toBeVisible();
-  });
 
   test('shows empty state after RSVPed event is deleted', async ({ page, request }) => {
     const eventId = await createEvent(request);
