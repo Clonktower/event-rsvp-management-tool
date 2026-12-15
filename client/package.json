@@ -51,5 +51,9 @@
   },
   "dependencies": {
     "add-to-calendar-button": "^3.0.3"
+  },
+  "resolutions": {
+    "vite": "^8.4.2",
+    "tar": "^8.1.8"
   }
 }
